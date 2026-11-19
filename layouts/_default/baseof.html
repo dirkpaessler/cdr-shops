@@ -11,6 +11,41 @@
   <meta property="og:description" content="{{ .Params.description | default site.Params.description }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:site_name" content="CDR Shops">
+  {{- /* Structured data for search engines: the site and its publisher on the
+         home page, the listed shops as an ItemList on the directory. */}}
+  {{- if .IsHome }}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": {{ site.Title }},
+    "url": {{ site.Home.Permalink }},
+    "description": {{ site.Params.description }},
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Carbon Drawdown Initiative",
+      "url": "https://www.carbon-drawdown.de/"
+    }
+  }
+  </script>
+  {{- else if eq .Layout "directory" }}
+  {{- $shops := slice }}{{ range $k, $s := hugo.Data.shops }}{{ $shops = $shops | append $s }}{{ end }}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": {{ .Title }},
+    "description": {{ .Params.description | default site.Params.description }},
+    "numberOfItems": {{ len $shops }},
+    "itemListElement": [
+      {{- range $i, $s := sort $shops "weight" }}{{ if $i }},{{ end }}
+      {"@type": "ListItem", "position": {{ add $i 1 }}, "name": {{ $s.name }}, "url": {{ $s.url }}}
+      {{- end }}
+    ]
+  }
+  </script>
+  {{- end }}
   <script defer data-domain="cdr-shops.com" src="https://plausible.io/js/script.outbound-links.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

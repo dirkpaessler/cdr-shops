@@ -3,6 +3,7 @@ languageCode = "en-us"
 title = "CDR Shops"
 disableKinds = ["taxonomy", "term", "rss"]
 enableRobotsTXT = true
+enableGitInfo = true   # lastmod in sitemap.xml from the last commit of each page
 
 [params]
   description = "A curated directory of online shops selling verified, durable carbon dioxide removal — rated, compared, purchasable in minutes."
